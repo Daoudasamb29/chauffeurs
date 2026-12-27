@@ -1,73 +1,50 @@
-# React + TypeScript + Vite
+# Chauffeurs — Application chauffeur VTC 🚗
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Espace chauffeur : inscription, mise en ligne, réception des demandes de course, suivi sur carte, historique et revenus.
 
-Currently, two official plugins are available:
+## ✨ Fonctionnalités
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🔐 Inscription / connexion chauffeur (session JWT en cookie)
+- 🟢 Statut en ligne / hors ligne (`StatusToggle`)
+- 🚕 Demandes de course et suivi des courses
+- 🗺️ Carte temps réel (Leaflet / React-Leaflet)
+- 💰 Compteur de revenus et historique des courses
+- 🔌 API typée **tRPC** : auth, chauffeur, courses, revenus
+- ☁️ Upload de fichiers via URL présignées S3
+- 🐳 Dockerfile fourni
 
-## React Compiler
+## 🧱 Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React · TypeScript · Vite · Tailwind CSS · shadcn/ui · TanStack Query · tRPC · Hono · Drizzle ORM · MySQL · Leaflet · Zod · Vitest
 
-## Expanding the ESLint configuration
+## 🚀 Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/Daoudasamb29/chauffeurs.git
+cd chauffeurs
+npm install
+cp .env.example .env      # base de données, JWT, S3, Supabase…
+npm run db:push           # schéma Drizzle
+npm run dev               # front + API
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Build et démarrage en production :
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+npm start
 ```
+
+## 📁 Structure
+
+```
+api/            → serveurs Hono + routeurs tRPC (auth, driver, ride, earnings)
+contracts/      → types partagés front/back
+db/             → schéma et migrations Drizzle
+src/components/ → MapView, RideRequest, RideHistory, EarningsCounter, DriverRegister…
+src/pages/      → écrans de l'application chauffeur
+```
+
+## 👤 Auteur
+
+**Papa Daouda Samb** — [Portfolio](https://daoudasamb29.github.io/Portfolio/) · devosamb@gmail.com
